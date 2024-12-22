@@ -1,7 +1,7 @@
 from typing import Generator, AsyncGenerator
 
-from zipFly import BaseFile
-from zipFly.ZipBase import ZipBase
+from .BaseFile import BaseFile
+from .ZipBase import ZipBase
 
 class ZipFly(ZipBase):
 
@@ -85,9 +85,9 @@ class ZipFly(ZipBase):
     def stream(self) -> Generator[bytes, None, None]:
         # stream files
         for file in self.files:
-            print("offset")
-            print(self._get_offset())
+
             file.offset = self._get_offset()
+
             for chunk in self._stream_single_file(file):
                 self._add_offset(len(chunk))
                 yield chunk
